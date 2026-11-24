@@ -1,0 +1,22 @@
+{
+    "employees": [
+        {
+            "name": "Vani",
+            "employeeId": 1001,
+            "department": "IT",
+            "designation": "SAPUI5 Developer"
+        },
+        {
+            "name": "Anu",
+            "employeeId": 1002,
+            "department": "HR",
+            "designation": "HR Executive"
+        },
+        {
+            "name": "Rahul",
+            "employeeId": 1003,
+            "department": "Finance",
+            "designation": "Accountant"
+        }
+    ]
+}

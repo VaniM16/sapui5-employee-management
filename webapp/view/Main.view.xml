@@ -1,0 +1,218 @@
+<mvc:View
+    controllerName="com.learning.employeemanagement.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="page"
+        title="Employee Management"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <VBox
+                id="employeeLayout"
+                width="100%"
+                class="sapUiMediumMarginBottom">
+
+                <!-- Application Heading -->
+
+                <Title
+                    id="mainHeading"
+                    text="Employee Management"
+                    level="H2" />
+
+                <Text
+                    id="mainSubheading"
+                    text="Manage your employee information in one place."
+                    class="sapUiSmallMarginBottom" />
+
+
+                <!-- Employee Directory -->
+
+                <Panel
+                    id="employeePanel"
+                    class="sapUiSmallMarginBottom">
+
+                    <headerToolbar>
+
+                        <Toolbar id="directoryToolbar">
+
+                            <Title
+                                id="directoryTitle"
+                                text="Employee Directory"
+                                level="H3" />
+
+                            <ToolbarSpacer id="directorySpacer" />
+
+                            <Button
+                                id="addEmployeeButton"
+                                text="Add Employee"
+                                icon="sap-icon://add"
+                                type="Emphasized"
+                                press=".onAddEmployee" />
+
+                        </Toolbar>
+
+                    </headerToolbar>
+
+                    <content>
+
+                        <List
+                            id="employeeList"
+                            items="{/employees}"
+                            mode="SingleSelectMaster"
+                            selectionChange=".onEmployeeSelect"
+                            noDataText="No employees found."
+                            showSeparators="Inner">
+
+                            <StandardListItem
+                                id="employeeListItem"
+                                title="{name}"
+                                description="{department}"
+                                info="{employeeId}"
+                                type="Active" />
+
+                        </List>
+
+                    </content>
+
+                </Panel>
+
+
+                <!-- Employee Details -->
+
+                <Panel id="selectedEmployeePanel">
+
+                    <headerToolbar>
+
+                        <Toolbar id="detailsToolbar">
+
+                            <Title
+                                id="detailsTitle"
+                                text="Employee Details"
+                                level="H3" />
+
+                        </Toolbar>
+
+                    </headerToolbar>
+
+                    <content>
+
+                        <VBox
+                            id="selectedEmployeeDetails"
+                            class="sapUiContentPadding">
+
+                            <Text
+                                id="detailsDescription"
+                                text="Select an employee from the directory to view or edit their information."
+                                class="sapUiSmallMarginBottom" />
+
+
+                            <!-- Employee Name -->
+
+                            <Label
+                                id="employeeNameLabel"
+                                text="Employee Name"
+                                labelFor="editEmployeeName" />
+
+                            <Input
+                                id="editEmployeeName"
+                                value="{selectedEmployee>/name}"
+                                placeholder="Employee name"
+                                width="100%"
+                                enabled="{= !!${selectedEmployee>/name} }"
+                                class="sapUiSmallMarginBottom" />
+
+
+                            <!-- Employee ID -->
+
+                            <Label
+                                id="employeeIdLabel"
+                                text="Employee ID"
+                                labelFor="editEmployeeId" />
+
+                            <Input
+                                id="editEmployeeId"
+                                value="{selectedEmployee>/employeeId}"
+                                placeholder="Employee ID"
+                                width="100%"
+                                enabled="{= !!${selectedEmployee>/name} }"
+                                class="sapUiSmallMarginBottom" />
+
+
+                            <!-- Department -->
+
+                            <Label
+                                id="employeeDepartmentLabel"
+                                text="Department"
+                                labelFor="editEmployeeDepartment" />
+
+                            <Input
+                                id="editEmployeeDepartment"
+                                value="{selectedEmployee>/department}"
+                                placeholder="Department"
+                                width="100%"
+                                enabled="{= !!${selectedEmployee>/name} }"
+                                class="sapUiSmallMarginBottom" />
+
+
+                            <!-- Designation -->
+
+                            <Label
+                                id="employeeDesignationLabel"
+                                text="Designation"
+                                labelFor="editEmployeeDesignation" />
+
+                            <Input
+                                id="editEmployeeDesignation"
+                                value="{selectedEmployee>/designation}"
+                                placeholder="Designation"
+                                width="100%"
+                                enabled="{= !!${selectedEmployee>/name} }"
+                                class="sapUiSmallMarginBottom" />
+
+
+                            <!-- Action Buttons -->
+
+                            <HBox
+                                id="employeeActionButtons"
+                                width="100%"
+                                justifyContent="End"
+                                alignItems="Center"
+                                class="sapUiSmallMarginTop">
+
+                                <Button
+                                    id="deleteEmployeeButton"
+                                    text="Delete Employee"
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    width="10rem"
+                                    enabled="{= !!${selectedEmployee>/name} }"
+                                    press=".onDeleteEmployee"
+                                    class="sapUiSmallMarginEnd" />
+
+                                <Button
+                                    id="saveEmployeeButton"
+                                    text="Save Changes"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    width="10rem"
+                                    enabled="{= !!${selectedEmployee>/name} }"
+                                    press=".onSaveEmployee" />
+
+                            </HBox>
+
+                        </VBox>
+
+                    </content>
+
+                </Panel>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
