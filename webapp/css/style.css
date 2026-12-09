@@ -1,1 +1,439 @@
-/* Enter your custom styles here */
+/* =========================================
+   EMPLOYEE MANAGEMENT DASHBOARD
+   Modern Minimal Enterprise Design
+========================================= */
+
+
+/* -----------------------------------------
+   1. GLOBAL DASHBOARD
+----------------------------------------- */
+
+.dashboardLayout {
+    padding: 0.5rem 0;
+}
+
+.dashboardHeading {
+    margin-bottom: 1.5rem;
+}
+
+.mainDashboardTitle {
+    color: #172033 !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+}
+
+.mainDashboardSubtitle {
+    color: #64748B !important;
+    font-size: 0.9rem;
+    margin-top: 0.35rem;
+}
+
+
+/* -----------------------------------------
+   2. SEARCH FIELD
+----------------------------------------- */
+
+.employeeSearch .sapMSFF {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 9px !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    min-height: 2.8rem;
+}
+
+.employeeSearch .sapMSFI {
+    color: #172033;
+    font-size: 0.9rem;
+}
+
+.employeeSearch .sapMSFF:focus-within {
+    border-color: #64748B !important;
+    box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.12) !important;
+}
+
+
+/* -----------------------------------------
+   3. SUMMARY CARDS
+----------------------------------------- */
+
+.dashboardCard {
+    border: 1px solid #E7EAF0 !important;
+    border-radius: 14px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(20, 30, 50, 0.04) !important;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.dashboardCard:hover {
+    box-shadow: 0 6px 18px rgba(20, 30, 50, 0.08) !important;
+    transform: translateY(-2px);
+}
+
+.dashboardCard .sapMPanelContent {
+    padding: 0 !important;
+    border-bottom: 0 !important;
+    background: #FFFFFF !important;
+}
+
+.dashboardCardContent {
+    padding: 1.5rem;
+    gap: 0.75rem;
+}
+
+.dashboardCardIcon {
+    color: #64748B;
+    margin-right: 0.5rem;
+}
+
+.dashboardCardLabel {
+    color: #64748B !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.dashboardCardNumber {
+    display: block;
+    padding: 0.25rem 0;
+    line-height: 1.5;
+}
+
+.dashboardCardNumber .sapMObjectNumberText {
+    color: #172033 !important;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.dashboardCardHint {
+    color: #94A3B8 !important;
+    font-size: 0.75rem;
+}
+
+
+/* -----------------------------------------
+   4. DIRECTORY AND DETAILS PANELS
+----------------------------------------- */
+
+.directoryPanel,
+.detailsPanel {
+    border: 1px solid #E7EAF0 !important;
+    border-radius: 14px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(20, 30, 50, 0.04) !important;
+    overflow: hidden;
+}
+
+.directoryPanel .sapMPanelContent,
+.detailsPanel .sapMPanelContent {
+    background: #FFFFFF !important;
+    border-bottom: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* -----------------------------------------
+   5. PANEL HEADERS
+----------------------------------------- */
+
+.sectionToolbar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #F0F2F5 !important;
+    padding: 0 1.25rem !important;
+    min-height: 4.5rem !important;
+    height: auto !important;
+}
+
+.directoryPanel .sapMTitle,
+.detailsPanel .sapMTitle {
+    color: #172033 !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+}
+
+.sectionSubtitle {
+    color: #94A3B8 !important;
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+}
+
+
+/* -----------------------------------------
+   6. ADD EMPLOYEE BUTTON
+----------------------------------------- */
+
+.addEmployeeButton .sapMBtnInner {
+    border-radius: 8px !important;
+    font-weight: 600;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+}
+
+
+/* -----------------------------------------
+   7. EMPLOYEE DIRECTORY LIST
+----------------------------------------- */
+
+.employeeList {
+    background: #FFFFFF !important;
+}
+
+.directoryPanel .sapMLIB {
+    background: #FFFFFF;
+    min-height: 4.5rem;
+    transition: background 0.2s ease;
+}
+
+.directoryPanel .sapMLIB:hover {
+    background: #F8FAFC !important;
+}
+
+.directoryPanel .sapMSLI {
+    padding: 0.75rem 1.25rem;
+}
+
+.directoryPanel .sapMSLITitle {
+    color: #172033 !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.directoryPanel .sapMSLIDescription {
+    color: #64748B !important;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+}
+
+.directoryPanel .sapMSLIInfo {
+    color: #64748B !important;
+    font-size: 0.8rem;
+}
+
+/* Selected Employee */
+
+.directoryPanel .sapMLIBSelected {
+    background: #F1F5F9 !important;
+}
+
+.directoryPanel .sapMLIBSelected .sapMSLITitle {
+    color: #172033 !important;
+}
+
+
+/* -----------------------------------------
+   8. EMPLOYEE DETAILS FORM
+----------------------------------------- */
+
+.employeeDetailsContent {
+    padding: 1.75rem;
+}
+
+/* Description */
+.detailsDescription {
+    color: #64748B !important;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+}
+
+/* Field labels */
+.detailsPanel .sapMLabel {
+    display: block;
+    color: #475569 !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Input boxes */
+.employeeDetailsContent .detailInput {
+    width: 100%;
+    margin-bottom: 1.25rem !important;
+}
+
+/* Input appearance */
+.detailsPanel .sapMInputBaseContentWrapper {
+    min-height: 2.8rem;
+    border: 1px solid #DCE1E8 !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+.detailsPanel .sapMInputBaseInner {
+    height: 2.8rem;
+    padding: 0 0.85rem;
+    color: #172033;
+    font-size: 0.9rem;
+}
+
+/* Input hover */
+.detailsPanel .sapMInputBaseContentWrapper:hover {
+    border-color: #94A3B8 !important;
+}
+
+/* Input focus */
+.detailsPanel .sapMInputBaseContentWrapper:focus-within {
+    border-color: #64748B !important;
+    box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.12) !important;
+}
+
+/* -----------------------------------------
+   9. ACTION BUTTONS
+----------------------------------------- */
+
+.employeeActionButtons {
+    padding-top: 0.5rem;
+}
+
+.employeeActionButtons .sapMBtnInner {
+    min-height: 2.65rem;
+    border-radius: 8px !important;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+
+/* Save Button */
+
+.saveEmployeeButton .sapMBtnInner {
+    background: #26364A !important;
+    border-color: #26364A !important;
+    color: #FFFFFF !important;
+}
+
+.saveEmployeeButton .sapMBtnInner:hover {
+    background: #34465D !important;
+    border-color: #34465D !important;
+}
+
+
+/* Delete Button */
+
+.deleteEmployeeButton .sapMBtnInner {
+    background: #FFFFFF !important;
+    border: 1px solid #E2B8B8 !important;
+    color: #B45353 !important;
+}
+
+.deleteEmployeeButton .sapMBtnInner:hover {
+    background: #FEF2F2 !important;
+}
+
+
+/* -----------------------------------------
+   10. RESPONSIVE DESIGN
+----------------------------------------- */
+
+@media screen and (max-width: 768px) {
+
+    .summaryCardWrapper {
+        width: 100% !important;
+    }
+
+    .dashboardCardContent {
+        padding: 1.25rem;
+    }
+
+    .mainDashboardTitle {
+        font-size: 1.5rem !important;
+    }
+
+    .employeeDetailsContent {
+        padding: 1rem;
+    }
+
+    .sectionToolbar {
+        padding: 0 0.75rem !important;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .employeeActionButtons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .employeeActionButtons .sapMBtn {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+}
+
+/* Center align icons and text in all action buttons */
+
+.addEmployeeButton .sapMBtnInner,
+.employeeActionButtons .sapMBtnInner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem;
+}
+
+.addEmployeeButton .sapMBtnContent,
+.employeeActionButtons .sapMBtnContent {
+    text-align: center !important;
+    flex: 0 0 auto;
+}
+
+.addEmployeeButton .sapMBtnIcon,
+.employeeActionButtons .sapMBtnIcon {
+    position: static !important;
+    margin: 0 !important;
+}
+
+/* Employee Avatar */
+
+.employeeListItemContent {
+    padding: 0.85rem 1.25rem;
+    min-height: 4.5rem;
+}
+
+.employeeAvatar {
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+/* Employee Information */
+
+.employeeInfo {
+    gap: 0.25rem;
+}
+
+.employeeName {
+    color: #172033 !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.employeeDepartment {
+    color: #64748B !important;
+    font-size: 0.8rem;
+}
+
+.employeeIdText {
+    color: #64748B !important;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Proper spacing between employee details and ID */
+
+.employeeInfo {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.employeeIdText {
+    margin-left: auto;
+    padding-left: 1.5rem;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/*Updated on 09/12/2026

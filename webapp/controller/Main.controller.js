@@ -7,17 +7,16 @@ sap.ui.define([
     "sap/m/Button",
     "sap/m/VBox",
     "sap/m/Label",
-    "sap/ui/model/json/JSONModel"
-
-], (Controller, MessageToast, MessageBox, Dialog, Input, Button, VBox, Label, JSONModel) => {
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator"
+], (Controller, MessageToast, MessageBox, Dialog, Input, Button, VBox, Label, JSONModel, Filter, FilterOperator) => {
 
     "use strict";
 
     return Controller.extend("com.learning.employeemanagement.controller.Main", {
 
-
         // Initialize Models
-
         onInit() {
 
             const employeeModel = new JSONModel();
@@ -40,18 +39,121 @@ sap.ui.define([
 
             }
 
+            // Selected Employee Model
             const selectedEmployeeModel = new JSONModel({});
 
-            this.getView().setModel(selectedEmployeeModel, "selectedEmployee");
+            this.getView().setModel(
+                selectedEmployeeModel,
+                "selectedEmployee"
+            );
+
+            // Summary Model
+            const summaryModel = new JSONModel({
+                totalEmployees: 0,
+                totalDepartments: 0,
+                totalRecords: 0
+            });
+
+            this.getView().setModel(summaryModel, "summary");
+
+            if (savedEmployees) {
+
+                this._updateSummary();
+
+            } else {
+
+                employeeModel.attachRequestCompleted(() => {
+                    this._updateSummary();
+                });
+
+            }
+
+        },
+
+
+        // Update Dashboard Summary Cards
+        _updateSummary() {
+
+            const employeeModel = this.getView().getModel();
+
+            const employees = employeeModel.getProperty("/employees") || [];
+
+            const departments = [
+                ...new Set(
+                    employees.map(employee => employee.department)
+                )
+            ];
+
+            const summaryModel = this.getView().getModel("summary");
+
+            summaryModel.setData({
+                totalEmployees: employees.length,
+                totalDepartments: departments.length,
+                totalRecords: employees.length
+            });
+
+        },
+
+
+        // Search Employees
+        onSearchEmployees(oEvent) {
+
+            const searchValue =
+                oEvent.getParameter("newValue") || "";
+
+            const employeeList = this.byId("employeeList");
+
+            const binding = employeeList.getBinding("items");
+
+            if (!searchValue.trim()) {
+
+                binding.filter([]);
+
+                return;
+
+            }
+
+            const searchFilter = new Filter({
+
+                filters: [
+
+                    new Filter(
+                        "name",
+                        FilterOperator.Contains,
+                        searchValue
+                    ),
+
+                    new Filter(
+                        "department",
+                        FilterOperator.Contains,
+                        searchValue
+                    ),
+
+                    new Filter(
+                        "designation",
+                        FilterOperator.Contains,
+                        searchValue
+                    )
+
+                ],
+
+                and: false
+
+            });
+
+            binding.filter([searchFilter]);
 
         },
 
 
         // Select Employee
-
         onEmployeeSelect(oEvent) {
 
             const selectedItem = oEvent.getParameter("listItem");
+
+            if (!selectedItem) {
+                return;
+            }
 
             const context = selectedItem.getBindingContext();
 
@@ -61,20 +163,23 @@ sap.ui.define([
 
             this.getView()
                 .getModel("selectedEmployee")
-                .setData(employeeData);
+                .setData({ ...employeeData });
 
-            MessageToast.show("Selected Employee: " + employeeData.name);
+            MessageToast.show(
+                "Selected Employee: " + employeeData.name
+            );
 
         },
 
 
         // Save Employee Changes
-
         onSaveEmployee() {
 
             if (!this._selectedEmployeePath) {
 
-                MessageToast.show("Please select an employee first!");
+                MessageToast.show(
+                    "Please select an employee first!"
+                );
 
                 return;
 
@@ -93,6 +198,8 @@ sap.ui.define([
 
             this._saveEmployeesToStorage();
 
+            this._updateSummary();
+
             MessageToast.show(
                 selectedEmployee.name + " updated successfully!"
             );
@@ -101,7 +208,6 @@ sap.ui.define([
 
 
         // Save Data to Local Storage
-
         _saveEmployeesToStorage() {
 
             const employeeModel = this.getView().getModel();
@@ -117,7 +223,6 @@ sap.ui.define([
 
 
         // Add New Employee
-
         onAddEmployee() {
 
             const nameInput = new Input({
@@ -143,7 +248,6 @@ sap.ui.define([
 
 
             // Dialog Form
-
             const employeeForm = new VBox({
 
                 width: "100%",
@@ -184,7 +288,6 @@ sap.ui.define([
 
 
             // Add Employee Dialog
-
             const addDialog = new Dialog({
 
                 title: "Add New Employee",
@@ -197,7 +300,6 @@ sap.ui.define([
                     employeeForm
                 ],
 
-
                 beginButton: new Button({
 
                     text: "Add Employee",
@@ -208,15 +310,19 @@ sap.ui.define([
 
                         const name = nameInput.getValue().trim();
 
-                        const employeeIdValue = idInput.getValue().trim();
+                        const employeeIdValue =
+                            idInput.getValue().trim();
 
                         const employeeId = Number(employeeIdValue);
 
-                        const department = departmentInput.getValue().trim();
+                        const department =
+                            departmentInput.getValue().trim();
 
-                        const designation = designationInput.getValue().trim();
+                        const designation =
+                            designationInput.getValue().trim();
 
 
+                        // Validate Employee Details
                         if (
                             !name ||
                             !employeeIdValue ||
@@ -236,9 +342,11 @@ sap.ui.define([
 
                         const employeeModel = this.getView().getModel();
 
-                        const employees = employeeModel.getProperty("/employees") || [];
+                        const employees =
+                            employeeModel.getProperty("/employees") || [];
 
 
+                        // Create New Employee Object
                         const newEmployee = {
 
                             name: name,
@@ -254,11 +362,18 @@ sap.ui.define([
 
                         employees.push(newEmployee);
 
-                        employeeModel.setProperty("/employees", employees);
+                        employeeModel.setProperty(
+                            "/employees",
+                            employees
+                        );
 
                         this._saveEmployeesToStorage();
 
-                        MessageToast.show("Employee added successfully!");
+                        this._updateSummary();
+
+                        MessageToast.show(
+                            "Employee added successfully!"
+                        );
 
                         addDialog.close();
 
@@ -286,12 +401,13 @@ sap.ui.define([
 
 
         // Delete Employee
-
         onDeleteEmployee() {
 
             if (!this._selectedEmployeePath) {
 
-                MessageToast.show("Please select an employee first!");
+                MessageToast.show(
+                    "Please select an employee first!"
+                );
 
                 return;
 
@@ -300,7 +416,9 @@ sap.ui.define([
 
             const employeeModel = this.getView().getModel();
 
-            const employees = employeeModel.getProperty("/employees");
+            const employees =
+                employeeModel.getProperty("/employees");
+
 
             const index = Number(
                 this._selectedEmployeePath.split("/").pop()
@@ -314,7 +432,8 @@ sap.ui.define([
 
             MessageBox.confirm(
 
-                "Are you sure you want to delete " + selectedEmployee.name + "?",
+                "Are you sure you want to delete " +
+                selectedEmployee.name + "?",
 
                 {
 
@@ -326,10 +445,14 @@ sap.ui.define([
 
                             employees.splice(index, 1);
 
-                            employeeModel.setProperty("/employees", employees);
+                            employeeModel.setProperty(
+                                "/employees",
+                                employees
+                            );
 
                             this._saveEmployeesToStorage();
 
+                            this._updateSummary();
 
                             this.getView()
                                 .getModel("selectedEmployee")
@@ -337,7 +460,9 @@ sap.ui.define([
 
                             this._selectedEmployeePath = null;
 
-                            MessageToast.show("Employee deleted successfully!");
+                            MessageToast.show(
+                                "Employee deleted successfully!"
+                            );
 
                         }
 

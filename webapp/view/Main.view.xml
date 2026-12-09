@@ -1,7 +1,8 @@
 <mvc:View
     controllerName="com.learning.employeemanagement.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
 
     <Page
         id="page"
@@ -13,47 +14,179 @@
             <VBox
                 id="employeeLayout"
                 width="100%"
-                class="sapUiMediumMarginBottom">
+                class="dashboardLayout">
 
-                <!-- Application Heading -->
+                <!-- Dashboard Heading -->
+                <VBox class="dashboardHeading">
 
-                <Title
-                    id="mainHeading"
-                    text="Employee Management"
-                    level="H2" />
+                    <Title
+                        id="mainHeading"
+                        text="Employee Management"
+                        level="H2"
+                        class="mainDashboardTitle" />
 
-                <Text
-                    id="mainSubheading"
-                    text="Manage your employee information in one place."
-                    class="sapUiSmallMarginBottom" />
+                    <Text
+                        id="mainSubheading"
+                        text="Manage your employee information in one place."
+                        class="mainDashboardSubtitle" />
 
+                </VBox>
+
+                <!-- Search Bar -->
+                <SearchField
+                    id="employeeSearch"
+                    width="100%"
+                    placeholder="Search employees by name, department or designation..."
+                    liveChange=".onSearchEmployees"
+                    class="employeeSearch sapUiMediumMarginBottom" />
+
+                <!-- Dashboard Summary Cards -->
+                <FlexBox
+                    id="summaryCards"
+                    width="100%"
+                    direction="Row"
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    alignItems="Stretch"
+                    class="summaryCards sapUiMediumMarginBottom">
+
+                    <!-- Total Employees -->
+                    <VBox width="32%" class="summaryCardWrapper">
+
+                        <Panel class="dashboardCard" width="100%">
+                            <content>
+
+                                <VBox class="dashboardCardContent">
+
+                                    <HBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://employee"
+                                            size="1.1rem"
+                                            class="dashboardCardIcon" />
+
+                                        <Text
+                                            text="Total Employees"
+                                            class="dashboardCardLabel" />
+                                    </HBox>
+
+                                    <ObjectNumber
+                                        number="{summary>/totalEmployees}"
+                                        emphasized="true"
+                                        class="dashboardCardNumber" />
+
+                                    <Text
+                                        text="Registered employees"
+                                        class="dashboardCardHint" />
+
+                                </VBox>
+
+                            </content>
+                        </Panel>
+
+                    </VBox>
+
+                    <!-- Total Departments -->
+                    <VBox width="32%" class="summaryCardWrapper">
+
+                        <Panel class="dashboardCard" width="100%">
+                            <content>
+
+                                <VBox class="dashboardCardContent">
+
+                                    <HBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://org-chart"
+                                            size="1.1rem"
+                                            class="dashboardCardIcon" />
+
+                                        <Text
+                                            text="Departments"
+                                            class="dashboardCardLabel" />
+                                    </HBox>
+
+                                    <ObjectNumber
+                                        number="{summary>/totalDepartments}"
+                                        emphasized="true"
+                                        class="dashboardCardNumber" />
+
+                                    <Text
+                                        text="Active departments"
+                                        class="dashboardCardHint" />
+
+                                </VBox>
+
+                            </content>
+                        </Panel>
+
+                    </VBox>
+
+                    <!-- Employee Records -->
+                    <VBox width="32%" class="summaryCardWrapper">
+
+                        <Panel class="dashboardCard" width="100%">
+                            <content>
+
+                                <VBox class="dashboardCardContent">
+
+                                    <HBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://database"
+                                            size="1.1rem"
+                                            class="dashboardCardIcon" />
+
+                                        <Text
+                                            text="Employee Records"
+                                            class="dashboardCardLabel" />
+                                    </HBox>
+
+                                    <ObjectNumber
+                                        number="{summary>/totalRecords}"
+                                        emphasized="true"
+                                        class="dashboardCardNumber" />
+
+                                    <Text
+                                        text="Total stored records"
+                                        class="dashboardCardHint" />
+
+                                </VBox>
+
+                            </content>
+                        </Panel>
+
+                    </VBox>
+
+                </FlexBox>
 
                 <!-- Employee Directory -->
-
                 <Panel
                     id="employeePanel"
-                    class="sapUiSmallMarginBottom">
+                    class="directoryPanel sapUiSmallMarginBottom">
 
                     <headerToolbar>
+                        <Toolbar class="sectionToolbar">
 
-                        <Toolbar id="directoryToolbar">
+                            <VBox>
+                                <Title
+                                    id="directoryTitle"
+                                    text="Employee Directory"
+                                    level="H3" />
 
-                            <Title
-                                id="directoryTitle"
-                                text="Employee Directory"
-                                level="H3" />
+                                <Text
+                                    text="View and manage your team members"
+                                    class="sectionSubtitle" />
+                            </VBox>
 
-                            <ToolbarSpacer id="directorySpacer" />
+                            <ToolbarSpacer />
 
                             <Button
                                 id="addEmployeeButton"
                                 text="Add Employee"
                                 icon="sap-icon://add"
                                 type="Emphasized"
-                                press=".onAddEmployee" />
+                                press=".onAddEmployee"
+                                class="addEmployeeButton" />
 
                         </Toolbar>
-
                     </headerToolbar>
 
                     <content>
@@ -64,14 +197,50 @@
                             mode="SingleSelectMaster"
                             selectionChange=".onEmployeeSelect"
                             noDataText="No employees found."
-                            showSeparators="Inner">
+                            showSeparators="Inner"
+                            class="employeeList">
 
-                            <StandardListItem
+                            <!-- <StandardListItem
                                 id="employeeListItem"
                                 title="{name}"
                                 description="{department}"
                                 info="{employeeId}"
-                                type="Active" />
+                                type="Active" /> -->
+
+                            <CustomListItem id="employeeListItem">
+    <HBox
+        alignItems="Center"
+        width="100%"
+        class="employeeListItemContent">
+
+        <!-- Employee Avatar -->
+        <Avatar
+            initials="{= ${name}.substring(0, 2).toUpperCase() }"
+            displaySize="S"
+            displayShape="Circle"
+            backgroundColor="Accent6"
+            class="employeeAvatar" />
+
+        <!-- Employee Information -->
+        <VBox class="employeeInfo">
+            <Text
+                text="{name}"
+                class="employeeName" />
+
+            <Text
+                text="{department}"
+                class="employeeDepartment" />
+        </VBox>
+
+        <ToolbarSpacer />
+
+        <!-- Employee ID -->
+        <Text
+            text="{employeeId}"
+            class="employeeIdText" />
+
+    </HBox>
+</CustomListItem>
 
                         </List>
 
@@ -79,38 +248,40 @@
 
                 </Panel>
 
-
                 <!-- Employee Details -->
-
-                <Panel id="selectedEmployeePanel">
+                <Panel
+                    id="selectedEmployeePanel"
+                    class="detailsPanel">
 
                     <headerToolbar>
+                        <Toolbar class="sectionToolbar">
 
-                        <Toolbar id="detailsToolbar">
+                            <VBox>
+                                <Title
+                                    id="detailsTitle"
+                                    text="Employee Details"
+                                    level="H3" />
 
-                            <Title
-                                id="detailsTitle"
-                                text="Employee Details"
-                                level="H3" />
+                                <Text
+                                    text="View and update employee information"
+                                    class="sectionSubtitle" />
+                            </VBox>
 
                         </Toolbar>
-
                     </headerToolbar>
 
                     <content>
 
                         <VBox
                             id="selectedEmployeeDetails"
-                            class="sapUiContentPadding">
+                            class="employeeDetailsContent">
 
                             <Text
                                 id="detailsDescription"
                                 text="Select an employee from the directory to view or edit their information."
-                                class="sapUiSmallMarginBottom" />
-
+                                class="detailsDescription sapUiSmallMarginBottom" />
 
                             <!-- Employee Name -->
-
                             <Label
                                 id="employeeNameLabel"
                                 text="Employee Name"
@@ -119,14 +290,12 @@
                             <Input
                                 id="editEmployeeName"
                                 value="{selectedEmployee>/name}"
-                                placeholder="Employee name"
+                                placeholder="Enter employee name"
                                 width="100%"
                                 enabled="{= !!${selectedEmployee>/name} }"
-                                class="sapUiSmallMarginBottom" />
-
+                                class="detailInput sapUiSmallMarginBottom" />
 
                             <!-- Employee ID -->
-
                             <Label
                                 id="employeeIdLabel"
                                 text="Employee ID"
@@ -135,14 +304,12 @@
                             <Input
                                 id="editEmployeeId"
                                 value="{selectedEmployee>/employeeId}"
-                                placeholder="Employee ID"
+                                placeholder="Enter employee ID"
                                 width="100%"
                                 enabled="{= !!${selectedEmployee>/name} }"
-                                class="sapUiSmallMarginBottom" />
-
+                                class="detailInput sapUiSmallMarginBottom" />
 
                             <!-- Department -->
-
                             <Label
                                 id="employeeDepartmentLabel"
                                 text="Department"
@@ -151,14 +318,12 @@
                             <Input
                                 id="editEmployeeDepartment"
                                 value="{selectedEmployee>/department}"
-                                placeholder="Department"
+                                placeholder="Enter department"
                                 width="100%"
                                 enabled="{= !!${selectedEmployee>/name} }"
-                                class="sapUiSmallMarginBottom" />
-
+                                class="detailInput sapUiSmallMarginBottom" />
 
                             <!-- Designation -->
-
                             <Label
                                 id="employeeDesignationLabel"
                                 text="Designation"
@@ -167,20 +332,18 @@
                             <Input
                                 id="editEmployeeDesignation"
                                 value="{selectedEmployee>/designation}"
-                                placeholder="Designation"
+                                placeholder="Enter designation"
                                 width="100%"
                                 enabled="{= !!${selectedEmployee>/name} }"
-                                class="sapUiSmallMarginBottom" />
-
+                                class="detailInput sapUiSmallMarginBottom" />
 
                             <!-- Action Buttons -->
-
                             <HBox
                                 id="employeeActionButtons"
                                 width="100%"
                                 justifyContent="End"
                                 alignItems="Center"
-                                class="sapUiSmallMarginTop">
+                                class="employeeActionButtons sapUiSmallMarginTop">
 
                                 <Button
                                     id="deleteEmployeeButton"
@@ -190,7 +353,7 @@
                                     width="10rem"
                                     enabled="{= !!${selectedEmployee>/name} }"
                                     press=".onDeleteEmployee"
-                                    class="sapUiSmallMarginEnd" />
+                                    class="deleteEmployeeButton sapUiSmallMarginEnd" />
 
                                 <Button
                                     id="saveEmployeeButton"
@@ -199,7 +362,8 @@
                                     type="Emphasized"
                                     width="10rem"
                                     enabled="{= !!${selectedEmployee>/name} }"
-                                    press=".onSaveEmployee" />
+                                    press=".onSaveEmployee"
+                                    class="saveEmployeeButton" />
 
                             </HBox>
 
